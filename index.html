@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the 2026 Cocety sofa, living and bedroom furniture collection.">
+  <meta name="theme-color" content="#f8f6f0">
+  <title>Cocety | Sofa &amp; Living</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="store.js"></script>
+</head>
+<body>
+  <a class="skip" href="#collection">Skip to the collection</a>
+  <header class="header">
+    <div class="header-inner">
+      <a class="wordmark" href="#" aria-label="Cocety home">Cocety<span>Sofa &amp; Living</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#collection" data-collection="all">Shop all</a>
+        <a href="#collection" data-collection="living">Living room</a>
+        <a href="#collection" data-collection="bedroom">Bedroom</a>
+      </nav>
+      <div class="actions">
+        <button class="icon-button" type="button" id="open-search" aria-label="Search collection"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.4 15.4 4.4 4.4"/></svg></button>
+        <button class="icon-button" type="button" id="open-saved" aria-label="Saved furniture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 8.8c0 4.1-8.6 9.4-8.6 9.4s-8.6-5.3-8.6-9.4a4.5 4.5 0 0 1 8.6-2 4.5 4.5 0 0 1 8.6 2Z"/></svg></button>
+        <button class="icon-button bag-button" type="button" id="open-bag" aria-label="Shopping bag, 0 items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l1 12h-15l1-12Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span id="bag-count">0</span></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow hero-eyebrow">The 2026 collection</p>
+        <h1 id="hero-title">Make yourself<br>at home.</h1>
+        <p class="hero-description">From generous sofas to restful beds, find furniture for the rooms you live in most.</p>
+        <a class="button primary hero-button" href="#collection" data-collection="all">Explore the collection</a>
+      </div>
+      <div class="hero-image">
+        <img src="assets/u-sb016-20-0.webp" alt="Cream sectional sofa in a warm living room with oak shelving" fetchpriority="high">
+        <a class="hero-product" href="#product/u-sb016"><span>Shop this look</span><strong>U-SB016</strong></a>
+      </div>
+    </section>
+
+    <section class="collection page-width" id="collection" aria-labelledby="collection-title">
+      <div class="collection-heading">
+        <div>
+          <p class="eyebrow">Shop furniture</p>
+          <h2 id="collection-title">Find your favourites</h2>
+        </div>
+        <form class="catalog-search" id="catalog-search" role="search">
+          <label class="visually-hidden" for="search-field">Search furniture by name or model</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.4 15.4 4.4 4.4"/></svg>
+          <input type="search" id="search-field" placeholder="Search by name or model" autocomplete="off">
+        </form>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Collections"></div>
+      <div class="results-bar">
+        <p id="result-count" role="status"></p>
+        <label class="sort-label" for="sort">Sort by
+          <select id="sort">
+            <option value="featured">Featured</option>
+            <option value="name-asc">Name A–Z</option>
+            <option value="name-desc">Name Z–A</option>
+            <option value="sku">Model number</option>
+          </select>
+        </label>
+      </div>
+      <div id="products" class="product-grid"></div>
+      <div class="more" id="more" hidden><button class="button outline" type="button" id="show-more">Show more furniture</button></div>
+    </section>
+
+    <section class="showroom" id="showroom" aria-labelledby="showroom-title">
+      <img src="assets/showroom.webp" alt="Cocety showroom with sofas arranged in living room settings" loading="lazy" width="1280" height="862">
+      <div class="showroom-content">
+        <p class="eyebrow">Cocety Sofa &amp; Living</p>
+        <h2 id="showroom-title">Living room to bedroom</h2>
+        <p>Explore seating, sofa beds, bed frames, mattresses and bedside storage from the Cocety collection.</p>
+        <a href="#collection" class="button outline" data-collection="all">Browse all furniture</a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="page-width footer-inner">
+      <a class="wordmark" href="#" aria-label="Cocety home">Cocety<span>Sofa &amp; Living</span></a>
+      <nav aria-label="Footer navigation"><a href="#collection" data-collection="all">Shop all</a><a href="#showroom">Showroom</a><button type="button" id="footer-bag">Shopping bag</button></nav>
+      <small>© 2026 Cocety Sofa &amp; Living</small>
+    </div>
+  </footer>
+
+  <dialog id="product-dialog" class="product-dialog" aria-labelledby="product-title"></dialog>
+  <dialog id="drawer" class="drawer" aria-labelledby="drawer-title"></dialog>
+  <div class="visually-hidden" id="announcement" role="status" aria-live="polite"></div>
+  <noscript><p class="no-script">Please enable JavaScript to browse the Cocety catalog.</p></noscript>
+</body>
+</html>
