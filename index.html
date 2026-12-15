@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cocety — Sofa &amp; Living | 2026 Collection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f3ed;
+  --surface:#fffdf9;
+  --surface-2:#f1ece3;
+  --ink:#1b1815;
+  --soft:#4c453d;
+  --mut:#80786c;
+  --line:#e5ded3;
+  --ac:#8c5f37;
+  --pad:clamp(18px,5vw,64px);
+  --radius:18px;
+  --shadow:0 18px 44px rgba(45,34,20,.08);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:16px;
+  font-weight:400;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:none;background:none}
+.container{width:100%;max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+section[id]{scroll-margin-top:96px}
+
+/* ---------- Header ---------- */
+header{
+  position:sticky;top:0;z-index:80;
+  background:rgba(246,243,237,.94);
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px;gap:24px}
+.brand{display:flex;flex-direction:column;line-height:1.05}
+.brand .name{
+  font-size:1.34rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+}
+.brand .sub{
+  font-size:.62rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--mut);margin-top:5px;
+}
+nav{display:flex;gap:8px;align-items:center}
+nav a{
+  font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--soft);padding:10px 14px;border-radius:999px;
+  transition:background .3s var(--ease),color .3s var(--ease);
+}
+nav a:hover{background:var(--surface-2);color:var(--ink)}
+.nav-toggle{
+  display:none;width:44px;height:44px;border-radius:12px;background:var(--surface-2);
+  align-items:center;justify-content:center;flex-direction:column;gap:5px;
+}
+.nav-toggle span{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink);transition:transform .3s var(--ease)}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(3.5px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){transform:translateY(-3.5px) rotate(-45deg)}
+@media(max-width:880px){
+  nav{display:none}
+  .nav-toggle{display:flex}
+  nav.open{
+    display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;
+    align-items:stretch;gap:4px;background:var(--bg);
+    border-bottom:1px solid var(--line);padding:12px var(--pad) 22px;
+    box-shadow:var(--shadow);
+  }
+  nav.open a{padding:14px 16px;border-radius:12px}
+}
+
+/* ---------- Hero ---------- */
+.hero{padding:clamp(46px,7vw,96px) 0 clamp(44px,6vw,84px)}
+.hero-grid{
+  display:grid;grid-template-columns:1fr 1.04fr;gap:clamp(30px,5.5vw,76px);
+  align-items:center;
+}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:40px}}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:9px 16px;border-radius:999px;
+  background:#efe6da;color:var(--ac);
+  font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  margin-bottom:26px;
+}
+.eyebrow::before{
+  content:'';width:8px;height:8px;border-radius:50%;background:var(--ac);
+}
+h1,h2{
+  font-weight:700;
+  letter-spacing:-.025em;
+}
+h1{
+  font-size:clamp(2.45rem,5.2vw,4.55rem);
+  line-height:1.06;
+}
+h2{
+  font-size:clamp(1.95rem,3.4vw,3rem);
+  line-height:1.16;
+  margin-top:16px;
+}
+.lead{
+  margin-top:24px;max-width:48ch;color:var(--soft);
+  font-size:1.04rem;font-weight:400;line-height:1.85;
+}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:15px 28px;border-radius:999px;
+  font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  transition:transform .3s var(--ease),background .3s var(--ease),color .3s var(--ease),box-shadow .3s var(--ease);
+}
+.btn.p{background:var(--ink);color:#fff}
+.btn.p:hover{background:var(--ac);transform:translateY(-2px)}
+.btn:not(.p){background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn:not(.p):hover{background:var(--surface-2);transform:translateY(-2px)}
+
+.hero-media{
+  background:var(--surface-2);
+  border-radius:var(--radius);
+  padding:12px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.hero-media img{
+  width:100%;
+  height:auto;
+  max-height:660px;
+  object-fit:contain;
+  border-radius:12px;
+  background:var(--surface);
+}
+.hero-ph{
+  display:none;width:100%;aspect-ratio:4/5;align-items:center;justify-content:center;
+  text-align:center;padding:20px;font-weight:700;color:var(--mut);
+  background:var(--surface);border-radius:12px;
+}
+.hero-media.no-img img{display:none}
+.hero-media.no-img .hero-ph{display:flex}
+.cap{
+  display:block;width:100%;margin-top:12px;padding:0 4px;
+  font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--mut);text-align:center;
+}
+
+/* ---------- Sections ---------- */
+.section{padding:clamp(66px,9vw,118px) 0}
+.alt{
+  background:var(--surface);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.idx{
+  display:inline-flex;align-items:center;
+  font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ac);
+}
+.head{max-width:740px}
+.head p{margin-top:16px;color:var(--soft);max-width:64ch;line-height:1.85}
+
+/* ---------- Showroom (完整显示，不裁切，不遮挡) ---------- */
+.showroom{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:44px}
+.showroom figure{
+  background:var(--surface-2);
+  border-radius:var(--radius);
+  padding:12px;
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+.showroom figure.wide{grid-column:1 / -1}
+.showroom .img-box{
+  background:var(--surface);
+  border-radius:12px;
+  padding:8px;
+  display:flex;align-items:center;justify-content:center;
+}
+.showroom img{
+  width:100%;
+  height:auto;
+  max-height:520px;
+  object-fit:contain;
+  border-radius:8px;
+}
+.showroom figure.wide img{max-height:620px}
+.showroom .img-box.no-img img{display:none}
+.showroom .img-box.no-img::after{
+  content:attr(data-ph);
+  width:100%;min-height:240px;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:18px;font-weight:700;color:var(--mut);
+}
+.showroom figcaption{
+  padding:14px 6px 4px;
+  font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--mut);line-height:1.5;
+}
+@media(max-width:760px){
+  .showroom{grid-template-columns:1fr}
+  .showroom figure.wide{grid-column:auto}
+}
+
+/* ---------- Engineering ---------- */
+.eng{background:var(--ink);color:#f5f1ea}
+.eng-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,80px);align-items:start}
+@media(max-width:880px){.eng-grid{grid-template-columns:1fr;gap:32px}}
+.eng .idx{color:#d7a06d}
+.eng h2{color:#fff}
+.quote-box{
+  background:rgba(255,255,255,.07);
+  border-radius:var(--radius);
+  padding:clamp(24px,3.2vw,42px);
+}
+blockquote{
+  font-size:clamp(1.12rem,1.8vw,1.42rem);
+  font-weight:500;
+  line-height:1.7;
+  color:#f5f1ea;
+}
+.meta{
+  margin-top:22px;font-size:.72rem;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:#b8afa2;
+}
+
+/* ---------- Filters ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:42px 0 38px}
+.filter{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 18px;border-radius:999px;
+  background:var(--surface);color:var(--soft);
+  font-size:.74rem;font-weight:600;letter-spacing:.04em;
+  box-shadow:inset 0 0 0 1.5px var(--line);
+  transition:all .3s var(--ease);
+}
+.filter i{
+  font-style:normal;font-size:.68rem;font-weight:700;
+  padding:2px 7px;border-radius:999px;
+  background:var(--surface-2);color:var(--mut);
+}
+.filter:hover{color:var(--ink);box-shadow:inset 0 0 0 1.5px #cfc4b5}
+.filter.on{background:var(--ink);color:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.filter.on i{background:rgba(255,255,255,.16);color:#fff}
+
+/* ---------- Product grid ---------- */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:26px 22px;
+}
+.card{
+  background:var(--surface);
+  border-radius:var(--radius);
+  padding:12px 12px 18px;
+  display:flex;flex-direction:column;
+  cursor:pointer;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+  animation:fadeUp .55s var(--ease) both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+
+/* 关键：contain 完整展示，不裁切 */
+.media{
+  position:relative;
+  width:100%;
+  aspect-ratio:4/3;
+  background:var(--surface-2);
+  border-radius:12px;
+  padding:10px;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.media img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  border-radius:8px;
+}
+.media.no-img img{display:none}
+.media.no-img::after{
+  content:attr(data-ph);
+  position:absolute;inset:10px;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:14px;
+  font-size:.95rem;font-weight:700;color:var(--mut);
+  background:var(--surface);
+  border-radius:8px;
+}
+.body{padding:16px 6px 0;display:flex;flex-direction:column;flex:1}
+.tag{
+  display:inline-flex;align-self:flex-start;
+  padding:5px 10px;border-radius:999px;
+  background:#f0e7dc;color:var(--ac);
+  font-size:.64rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+}
+.card h3{
+  font-size:1.18rem;font-weight:700;letter-spacing:-.01em;
+  margin-top:10px;color:var(--ink);
+}
+.note{
+  font-size:.86rem;font-weight:400;line-height:1.65;color:var(--soft);margin-top:8px;
+}
+.specs{
+  list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:6px;
+}
+.specs li{
+  position:relative;padding-left:15px;
+  font-size:.78rem;font-weight:500;color:var(--soft);line-height:1.55;
+}
+.specs li::before{
+  content:'';position:absolute;left:0;top:.58em;
+  width:6px;height:6px;border-radius:50%;background:var(--ac);
+}
+
+/* ---------- Footer ---------- */
+footer{background:var(--ink);color:#e9e2d8;padding:clamp(52px,6vw,88px) 0}
+.foot{display:grid;grid-template-columns:1.4fr 1fr;gap:44px}
+@media(max-width:820px){.foot{grid-template-columns:1fr;gap:32px}}
+.foot .name{font-size:1.6rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.foot p{font-size:.88rem;color:#b8afa2;line-height:1.85}
+.foot strong{
+  display:block;color:#fff;font-size:.72rem;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;
+}
+.foot a{
+  color:#e1b183;font-weight:600;
+}
+.foot a:hover{text-decoration:underline}
+
+/* ---------- Lightbox ---------- */
+.lb{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:20px}
+.lb.open{display:flex}
+.lb-bg{position:absolute;inset:0;background:rgba(20,17,13,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.lb-box{
+  position:relative;width:100%;max-width:1040px;max-height:90vh;overflow:auto;
+  background:var(--surface);border-radius:20px;
+  display:grid;grid-template-columns:1.12fr .88fr;
+  animation:pop .36s var(--ease);
+}
+@keyframes pop{from{opacity:0;transform:scale(.97) translateY(10px)}to{opacity:1;transform:none}}
+.lb-media{
+  position:relative;background:var(--surface-2);padding:14px;
+  display:flex;align-items:center;justify-content:center;min-height:320px;
+}
+.lb-media img{
+  width:100%;height:100%;max-height:76vh;object-fit:contain;border-radius:12px;
+}
+.lb-ph{
+  position:absolute;inset:14px;display:none;align-items:center;justify-content:center;
+  text-align:center;padding:18px;font-weight:700;color:var(--mut);
+  background:var(--surface);border-radius:12px;
+}
+.lb-media.no-img img{display:none}
+.lb-media.no-img .lb-ph{display:flex}
+.lb-info{padding:clamp(24px,3.2vw,44px);display:flex;flex-direction:column}
+.lb-info h3{
+  font-size:1.7rem;font-weight:800;letter-spacing:-.02em;
+  margin:14px 0 14px;line-height:1.2;
+}
+.lb-info p{font-size:.92rem;color:var(--soft);line-height:1.75}
+.lb-info ul{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.lb-info li{
+  position:relative;padding-left:16px;font-size:.84rem;font-weight:500;color:var(--soft);
+}
+.lb-info li::before{
+  content:'';position:absolute;left:0;top:.56em;
+  width:7px;height:7px;border-radius:50%;background:var(--ac);
+}
+.lb-info .tag{align-self:flex-start}
+.x{
+  position:absolute;top:12px;right:14px;z-index:3;
+  width:40px;height:40px;border-radius:50%;
+  background:rgba(27,24,21,.08);color:var(--ink);
+  font-size:1.4rem;font-weight:600;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+}
+.x:hover{background:rgba(27,24,21,.16)}
+@media(max-width:780px){
+  .lb-box{grid-template-columns:1fr;max-height:92vh}
+  .lb-media{min-height:42vh}
+}
+
+/* ---------- Reveal ---------- */
+[data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+[data-reveal].in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#top">
+      <span class="name">Cocety</span>
+      <span class="sub">Sofa &amp; Living</span>
+    </a>
+    <nav id="navLinks">
+      <a href="#showroom">Showroom</a>
+      <a href="#collections">Collections</a>
+      <a href="#engineering">Craft &amp; Quality</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">2026 Collection &amp; Retail Concept</p>
+      <h1>Sculpted Comfort for Contemporary Living.</h1>
+      <p class="lead">A curated architectural furniture portfolio spanning modular sofas, electric recliners, space-saving sofa beds, vacuum-compressed living systems, and engineered upholstered beds.</p>
+      <div class="actions">
+        <a class="btn p" href="#collections">Explore 7 Series</a>
+        <a class="btn" href="#showroom">Showroom Display</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src="images/store-01.jpg" alt="Cocety Store Display" onerror="this.parentElement.classList.add('no-img')">
+      <div class="hero-ph">store-01.jpg</div>
+      <span class="cap">01 / Flagship Store Display</span>
+    </div>
+  </div>
+</section>
+
+<section id="showroom" class="section alt">
+  <div class="container">
+    <div class="head" data-reveal>
+      <span class="idx">00 / Spatial Display</span>
+      <h2>Store Images &amp; Retail Merchandising</h2>
+      <p>Warm architectural wood slats, travertine textures, and zoned vignettes designed for flagship retail environments.</p>
+    </div>
+
+    <div class="showroom">
+      <figure class="wide" data-reveal>
+        <div class="img-box" data-ph="store-02.jpg">
+          <img src="images/store-02.jpg" alt="Cocety Storefront Glass Facade" loading="lazy"
+               onerror="this.parentElement.classList.add('no-img')">
+        </div>
+        <figcaption>/ Store Images — Glass Facade &amp; Open Sightlines (Slide 02)</figcaption>
+      </figure>
+
+      <figure data-reveal>
+        <div class="img-box" data-ph="store-03.jpg">
+          <img src="images/store-03.jpg" alt="Showroom Living Vignette 01" loading="lazy"
+               onerror="this.parentElement.classList.add('no-img')">
+        </div>
+        <figcaption>/ Store Images — Modular Sectional Zone (Slide 03)</figcaption>
+      </figure>
+
+      <figure data-reveal>
+        <div class="img-box" data-ph="store-04.jpg">
+          <img src="images/store-04.jpg" alt="Showroom Living Vignette 02" loading="lazy"
+               onerror="this.parentElement.classList.add('no-img')">
+        </div>
+        <figcaption>/ Store Images — Dark Stone &amp; Timber Contrast (Slide 04)</figcaption>
+      </figure>
+
+      <figure data-reveal>
+        <div class="img-box" data-ph="store-05.jpg">
+          <img src="images/store-05.jpg" alt="Showroom Living Vignette 03" loading="lazy"
+               onerror="this.parentElement.classList.add('no-img')">
+        </div>
+        <figcaption>/ Store Images — Leather &amp; Bouclé Lounge (Slide 05)</figcaption>
+      </figure>
+
+      <figure data-reveal>
+        <div class="img-box" data-ph="store-06.jpg">
+          <img src="images/store-06.jpg" alt="Showroom Living Vignette 04" loading="lazy"
+               onerror="this.parentElement.classList.add('no-img')">
+        </div>
+        <figcaption>/ Store Images — Contemporary Gallery Layout (Slide 06)</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="engineering" class="section eng">
+  <div class="container eng-grid">
+    <div data-reveal>
+      <span class="idx">Structural Standard</span>
+      <h2>Engineered for Long-Term Stability.</h2>
+    </div>
+    <div data-reveal>
+      <div class="quote-box">
+        <blockquote>“Engineered to meet rigorous international standards, this bed frame undergoes comprehensive structural load testing, durability cycles, and material safety verification. Each component is evaluated for long-term stability, ensuring consistent support, reliability, and performance in everyday use.”</blockquote>
+        <p class="meta">— Cocety Structural &amp; Quality Assurance Specification · Ref. 57</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="collections" class="section">
+  <div class="container">
+    <div class="head" data-reveal>
+      <span class="idx">/ Content — 01 to 07</span>
+      <h2>Product Collections &amp; Technical Specifications</h2>
+      <p>Filter by series to inspect model codes, dimensional footprints, folded / unfolded mechanisms, and compressed logistics volumes.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="container foot">
+    <div>
+      <div class="name">Cocety</div>
+      <p style="margin-top:16px;max-width:48ch">Sofa &amp; Living — Contemporary Furniture Design, OEM/ODM Manufacturing &amp; Global Retail Solutions.</p>
+    </div>
+    <div>
+      <p><strong>Catalogue Edition</strong>2026 Collection (97 Pages)</p>
+      <p><strong>Dimensions</strong>Metric (MM / CM / m³)</p>
+      <p><strong>Inquiries</strong><a href="mailto:design@cocety-living.com">design@cocety-living.com</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" aria-hidden="true">
+  <div class="lb-bg" id="lbBg"></div>
+  <div class="lb-box">
+    <button class="x" id="lbX" aria-label="Close">&times;</button>
+    <div class="lb-media" id="lbMedia">
+      <img id="lbImg" src="" alt="">
+      <div class="lb-ph" id="lbPh"></div>
+    </div>
+    <div class="lb-info">
+      <span class="tag" id="lbTag"></span>
+      <h3 id="lbCode"></h3>
+      <div id="lbSpecs"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const S={
+    sofa:"01 / Sofa Series",
+    electric:"02 / Electric Sofa",
+    sofabed:"03 / Sofa Bed",
+    compression:"04 / Compression",
+    bed:"05 / Bed Series",
+    nightstand:"06 / Night Stand",
+    mattress:"07 / Compression Mattress"
+  };
+
+  const D=[
+    ["U-SB010","sofa","images/u-sb010.jpg","Modular chaise sofa with detachable ottoman stools",["Size: W2630 × D1500 × H900 MM"]],
+    ["U-SB011","sofa","images/u-sb011.jpg","Plush pillow-arm L-shape sectional with adjustable headrests",["Size: W2600 × D1480 × H980 MM"]],
+    ["U-SB012","sofa","images/u-sb012.jpg","Extendable sliding seat sectional with ribbed lumbar bolsters",["Size: W2700 × D1450 × H1050 MM"]],
+    ["U-SB013","sofa","images/u-sb013.jpg","U-shape double-chaise family lounge in woven neutral fabric",["Size: W3350 × D1600 × H950 MM"]],
+    ["U-SB014","sofa","images/u-sb014.jpg","Grand U-shape corner sectional with deep lounging chaise",["Size: W3450 × D2000 × H900 MM"]],
+    ["U-HS2515 (2 Seat)","sofa","images/u-hs2515-2.jpg","Minimalist piped-edge loveseat on slender black metal legs",["Size: W1950 × D960 × H760 MM"]],
+    ["U-HS2515 (3 Seat)","sofa","images/u-hs2515-3.jpg","Minimalist piped-edge 3-seater & armchair ensemble",["Size: W2320 × D960 × H760 MM"]],
+    ["U-SB016","sofa","images/u-sb016.jpg","Architectural walnut-plinth L-shape sofa",["Size: W3100 × D2200 × H900 MM"]],
+
+    ["U-SB015","electric","images/u-sb015.jpg","Power recliner chaise sectional — more color options",["Size: W2930 × D1560 × H1000 MM"]],
+    ["U-SB018-1","electric","images/u-sb018-1.jpg","Single power recliner armchair",["Size: W1060 × D960 × H1020 MM"]],
+    ["U-SB018-2","electric","images/u-sb018-2.jpg","2-Seater dual recliner loveseat",["Size: W1540 × D960 × H1020 MM"]],
+    ["U-SB018-3","electric","images/u-sb018-3.jpg","3-Seater electric motion sofa",["Size: W2060 × D960 × H1020 MM"]],
+    ["U-SB018-4","electric","images/u-sb018-4.jpg","L-Shape chaise electric motion sectional",["Size: W2690 × D1600 × H1030 MM"]],
+
+    ["U-SB001","sofabed","images/u-sb001.jpg","Armless corduroy single sleeper chair",["Folded: W810 × D1100 × H690 MM","Unfolded: W810 × D2080 × H430 MM"]],
+    ["U-SB002","sofabed","images/u-sb002.jpg","Scalloped-back chenille convertible chair bed",["Folded: W860 × D850 × H800 MM","Unfolded: W860 × D2030 × H720 MM"]],
+    ["U-SB003","sofabed","images/u-sb003.jpg","Tailored track-arm single pull-out sofa bed",["Folded: W870 × D850 × H870 MM","Unfolded: W870 × D1900 × H870 MM"]],
+    ["U-SB004","sofabed","images/u-sb004.jpg","Deep channel-tufted navy lounge chair bed",["Folded: W1250 × D1100 × H890 MM","Unfolded: W1250 × D2030 × H890 MM"]],
+    ["U-SB005","sofabed","images/u-sb005.jpg","Pillow-top cream velvet 2-seater sleeper",["Folded: W1500 × D880 × H900 MM","Unfolded: W1500 × D1908 × H560 MM"]],
+    ["U-SB006","sofabed","images/u-sb006.jpg","Compact ivory 2-seater pull-out sleeper sofa",["Folded: W1500 × D850 × H800 MM","Unfolded: W1500 × D2030 × H720 MM"]],
+    ["U-SB007","sofabed","images/u-sb007.jpg","Sage chenille compact 2-seater convertible bed",["Folded: W1430 × D850 × H860 MM","Unfolded: W1430 × D1900 × H860 MM"]],
+    ["U-SB008","sofabed","images/u-sb008.jpg","Charcoal corduroy L-shape pull-out sleeper sofa",["Size: W1840 × D1850 × H750 MM"]],
+
+    ["U-FCS01","compression","images/u-fcs01.jpg","Terracotta wide-wale corduroy tufted modular sofa",["Size: 150 × 100 × 75 CM"]],
+    ["U-FCS02","compression","images/u-fcs02.jpg","Fold-out floor sofa bed with chrome tubular frame",["Size: 205 × 93 × 72 CM"]],
+    ["U-FCS03","compression","images/u-fcs03.jpg","3-Seater deep blue chenille compressed sofa",["Size: 276 × 91 × 67 CM"]],
+    ["U-FCS04","compression","images/u-fcs04.jpg","Cream ribbed corduroy L-shape compression sectional",["Size: 242 × 152 × 92 × 58 CM"]],
+    ["U-FCS05","compression","images/u-fcs05.jpg","Obsidian ribbed plush L-shape compression sectional",["Size: 270 × 175 × 92 × 63 CM"]],
+    ["U-FCS06","compression","images/u-fcs06.jpg","Charcoal textured 3-seat monolith compression sofa",["Size: 270 × 90 × 70 CM"]],
+    ["U-FCS07","compression","images/u-fcs07.jpg","Oatmeal bouclé 2-seat monolith compression sofa",["Size: 180 × 90 × 70 CM"]],
+    ["U-FCS08","compression","images/u-fcs08.jpg","Compact 2-seat compression sofa",["Size: 170 × 90 × 70 CM"]],
+    ["U-FCS09","compression","images/u-fcs09.jpg","3-Seat linear compression sofa",["Size: 240 × 90 × 70 CM"]],
+    ["U-FCS10","compression","images/u-fcs10.jpg","Ivory grid-quilted bouclé compression sofa",["Size: 203 × 93 × 68 CM"]],
+    ["U-FCS11","compression","images/u-fcs11.jpg","Ochre textured jacquard 3-seat cloud sofa",["Size: 310 × 103 × 66 CM"]],
+    ["U-FCS12","compression","images/u-fcs12.jpg","Ergonomic fireside lounge chair & ottoman set",["Size: 100 × 83 × 77 CM"]],
+    ["U-FCS13","compression","images/u-fcs13.jpg","Amber corduroy single modular accent chair",["Size: 83 × 100 × 75 CM"]],
+    ["U-FCB01","compression","images/u-fcb01.jpg","Grid-tufted cream low-profile compression bed frame",["Mattress Fit: 160 CM","Bed Size: 223 × 160 × 90 CM"]],
+    ["U-FCB02","compression","images/u-fcb02.jpg","Rounded-corner slate velvet compression bed",["Mattress Fit: 160 CM","Bed Size: 223 × 160 × 90 CM"]],
+    ["U-FCB03","compression","images/u-fcb03.jpg","Black ribbed corduroy platform compression bed",["Mattress Fit: 160 CM","Bed Size: 223 × 160 × 90 CM"]],
+    ["U-FCB04","compression","images/u-fcb04.jpg","Compression upholstered bed platform",["Mattress Fit: 160 CM","Bed Size: 223 × 160 × 90 CM"]],
+    ["U-FCB05","compression","images/u-fcb05.jpg","Compression upholstered bed platform",["Mattress Fit: 160 CM","Bed Size: 223 × 160 × 90 CM"]],
+    ["U-FCB06","compression","images/u-fcb06.jpg","Compression upholstered bed platform",["Mattress Fit: 160 CM","Bed Size: 221 × 160 × 92 CM"]],
+
+    ["U-BB2501","bed","images/u-bb2501.jpg","Winged tufted upholstered bed with slatted base",["W1400×D1900×H1200 MM","W1400/1600/1800/2000 × D2000 × H1200 MM"]],
+    ["U-BB2501A","bed","images/u-bb2501a.jpg","Gas-lift hydraulic storage version of U-BB2501",["W1400×D1900×H1200 MM","W1400/1600/1800/2000 × D2000 × H1200 MM"]],
+    ["U-BB2502","bed","images/u-bb2502.jpg","Belted bolster headboard bed in cognac / dove grey",["W1400×D1900×H1200 MM","W1400/1600/1800/2000 × D2000 × H1200 MM"]],
+    ["U-BB2503","bed","images/u-bb2503.jpg","Dual-cushion pillow headboard platform bed",["W1400×D1900×H1200 MM","W1400/1600/1800/2000 × D2000 × H1200 MM"]],
+    ["U-BB2504","bed","images/u-bb2504.jpg","Vertical channel-fluted tall headboard bed",["W1400×D1900×H1200 MM","W1400/1600/1800/2000 × D2000 × H1200 MM"]],
+    ["U-BB2505","bed","images/u-bb2505.jpg","Grid-tufted cushioned headboard bed in taupe",["W1400×D1900×H1200 MM","W1400/1600/1800/2000 × D2000 × H1200 MM"]],
+    ["U-BB2505A","bed","images/u-bb2505a.jpg","Gas-lift hydraulic under-bed storage model",["W1400×D1900×H1200 MM","W1400/1600/1800/2000 × D2000 × H1200 MM"]],
+    ["U-CS2605B","bed","images/u-cs2605b.jpg","Biscuit-tufted hydraulic storage bed in warm grey",["W1400×D1900×H1200 MM","W1400/1600/1800/2000 × D2000 × H1200 MM"]],
+    ["U-BB2650","bed","images/u-bb2650.jpg","Horizontal channel-stitched woven grey bed",["W1400×D1900×H1200 MM","W1400/1600/1800/2000 × D2000 × H1200 MM"]],
+    ["U-BB2651","bed","images/u-bb2651.jpg","Classic button-tufted tailored headboard bed",["W1400×D1900×H1200 MM","W1400/1600/1800/2000 × D2000 × H1200 MM"]],
+    ["U-BB2652","bed","images/u-bb2652.jpg","Vertical fluted headboard & footboard ensemble",["W1400×D1900×H1200 MM","W1400/1600/1800/2000 × D2000 × H1200 MM"]],
+    ["U-BB2653","bed","images/u-bb2653.jpg","Oatmeal linen button-tufted low-footboard bed",["W1400×D1900×H1200 MM","W1400/1600/1800/2000 × D2000 × H1200 MM"]],
+
+    ["U-BST2501","nightstand","images/u-bst2501.jpg","Upholstered bedside table — different colour available",["Custom finishes & multi-color upholstery options"]],
+    ["U-BST2502","nightstand","images/u-bst2502.jpg","Modern 2-drawer nightstand — different colour available",["Custom finishes & multi-color upholstery options"]],
+    ["U-BST2503","nightstand","images/u-bst2503.jpg","Minimalist bedside cabinet — different colour available",["Custom finishes & multi-color upholstery options"]],
+    ["U-BST2504","nightstand","images/u-bst2504.jpg","Architectural nightstand — different colour available",["Custom finishes & multi-color upholstery options"]],
+    ["U-BST2506","nightstand","images/u-bst2506.jpg","Contemporary bedside chest — different colour available",["Custom finishes & multi-color upholstery options"]],
+    ["U-BST2508","nightstand","images/u-bst2508.jpg","Signature bedside table",["Coordinated bedroom collection piece"]],
+    ["U-BST2509","nightstand","images/u-bst2509.jpg","Signature bedside table",["Coordinated bedroom collection piece"]],
+
+    ["U-FCM01","mattress","images/u-fcm01.jpg","Rolled vacuum-packed mattress (25 cm thickness)",["100–200×200×25 cm → 0.095–0.189 m³"]],
+    ["U-FCM02 — LUXURY","mattress","images/u-fcm02.jpg","Luxury Perfect Sleep compressed mattress",["100–200 × 200 × 25 cm | Boxed: 0.095–0.189 m³"]],
+    ["U-FCM03 — SPACE POCKET","mattress","images/u-fcm03.jpg","Space Pocket Spring Collection rolled mattress",["100–200 × 200 × 25 cm | Boxed: 0.095–0.189 m³"]],
+    ["U-FCM04 — MASTER POCKET","mattress","images/u-fcm04.jpg","Master Pocket zoned support rolled mattress",["100–200 × 200 × 25 cm | Boxed: 0.095–0.189 m³"]],
+    ["U-FCM05 — GOLD","mattress","images/u-fcm05.jpg","Gold Mattress high-density comfort edition",["100–200 × 200 × 25 cm | Boxed: 0.095–0.189 m³"]],
+    ["U-FCM06 — ETERNITY","mattress","images/u-fcm06.jpg","Eternity Multy hybrid multi-layer mattress",["100–200 × 200 × 25 cm | Boxed: 0.095–0.189 m³"]],
+    ["U-FCM07 — DREAM","mattress","images/u-fcm07.jpg","Dream plush knitted-top compressed mattress",["100–200 × 200 × 25 cm | Boxed: 0.095–0.189 m³"]]
+  ];
+
+  const FILTERS=[
+    ["all","All Series"],
+    ["sofa","Sofa Series"],
+    ["electric","Electric Sofa"],
+    ["sofabed","Sofa Bed"],
+    ["compression","Compression"],
+    ["bed","Bed Series"],
+    ["nightstand","Night Stand"],
+    ["mattress","Mattress"]
+  ];
+
+  const grid=document.getElementById('grid');
+  const filtersEl=document.getElementById('filters');
+  const lb=document.getElementById('lb');
+  const lbMedia=document.getElementById('lbMedia');
+  const lbImg=document.getElementById('lbImg');
+  const lbPh=document.getElementById('lbPh');
+
+  filtersEl.innerHTML=FILTERS.map(function(f,i){
+    var n=f[0]==='all'?D.length:D.filter(function(p){return p[1]===f[0]}).length;
+    return '<button class="filter'+(i===0?' on':'')+'" data-f="'+f[0]+'">'+f[1]+'<i>'+n+'</i></button>';
+  }).join('');
+
+  const filters=Array.from(document.querySelectorAll('.filter'));
+
+  function render(filter){
+    var list=filter==='all'?D:D.filter(function(p){return p[1]===filter});
+    grid.innerHTML=list.map(function(p,k){
+      var i=D.indexOf(p);
+      return '<article class="card" data-i="'+i+'" style="animation-delay:'+((k%8)*40)+'ms">'
+        + '<div class="media" data-ph="'+p[0]+'">'
+        +   '<img src="'+p[2]+'" alt="'+p[0]+'" loading="lazy" onerror="this.parentElement.classList.add(\'no-img\')">'
+        + '</div>'
+        + '<div class="body">'
+        +   '<span class="tag">'+S[p[1]]+'</span>'
+        +   '<h3>'+p[0]+'</h3>'
+        +   '<p class="note">'+p[3]+'</p>'
+        +   '<ul class="specs">'+p[4].map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul>'
+        + '</div>'
+        + '</article>';
+    }).join('');
+  }
+
+  filters.forEach(function(b){
+    b.addEventListener('click',function(){
+      filters.forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      render(b.dataset.f);
+    });
+  });
+
+  grid.addEventListener('click',function(e){
+    var card=e.target.closest('.card');
+    if(!card)return;
+    var p=D[+card.dataset.i];
+    lbMedia.classList.remove('no-img');
+    lbPh.textContent=p[2];
+    lbImg.onload=function(){lbMedia.classList.remove('no-img')};
+    lbImg.onerror=function(){lbMedia.classList.add('no-img')};
+    lbImg.src=p[2];
+    document.getElementById('lbTag').textContent=S[p[1]];
+    document.getElementById('lbCode').textContent=p[0];
+    document.getElementById('lbSpecs').innerHTML=
+      '<p>'+p[3]+'</p><ul>'+p[4].map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul>';
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+  });
+
+  function closeLb(){
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+  }
+  document.getElementById('lbBg').addEventListener('click',closeLb);
+  document.getElementById('lbX').addEventListener('click',closeLb);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb()});
+
+  var navToggle=document.getElementById('navToggle');
+  var navLinks=document.getElementById('navLinks');
+  navToggle.addEventListener('click',function(){
+    var open=navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  navLinks.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}
+      });
+    },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('[data-reveal]').forEach(function(el){io.observe(el)});
+  }else{
+    document.querySelectorAll('[data-reveal]').forEach(function(el){el.classList.add('in')});
+  }
+
+  render('all');
+})();
+</script>
+</body>
+</html>
